@@ -11,12 +11,28 @@ void setpixel(ColorImage& image, int x, int y, int r, int g, int b) {
 	image(x, y).b = b;
 	image(x, y).a = 255;
 }
+void clear(ColorImage& image, int r, int g, int b) {
+
+	for (int x = 0; x < image.GetWidth(); x++) {
+
+		for (int y = 0; y < image.GetHeight(); y++) {
+
+			setpixel(image, x, y, r, g, b);
+		}
+	}
+}
 int main() {
 	
 
 	ColorImage image(W,H);
 
+
+
+	clear(image, 10, 15, 40);
+
 	setpixel(image, 400, 300, 255, 0, 0);
+
+
 
 	image.Save("output.png");
 
