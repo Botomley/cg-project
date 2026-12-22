@@ -1,29 +1,30 @@
 #include "Image.h"
 #include "math.h"
+const int W = 800;
+const int H = 600;
 
+void setpixel(ColorImage& image, int x, int y, int r, int g, int b) {
+	if (x < 0 || x >= image.GetWidth() || y < 0 || y >= image.GetHeight()) { return;
+	}
+	image(x, y).r = r;
+	image(x, y).g = g;
+	image(x, y).b = b;
+	image(x, y).a = 255;
+}
 int main() {
 	
-	ColorImage im(512,512);
-	im.Clear();
 
-	ColorImage im2(256,256);
-	
-	//SaveHist(im, "color.png");
-	
-	for(int x=0; x<256; x++)
-		for(int y=0; y<256; y++)
-			im2(x,y) = im(x*2, y*2);
+	ColorImage image(W,H);
 
-	im2.Save("small.png");
+	setpixel(image, 400, 300, 255, 0, 0);
 
-	for(int x=0;x<im.GetWidth()/2;x++) {
-		for(int y=0; y<im.GetHeight(); y++) {
-			im(x,y).b=0;
-		}
-	}
+	image.Save("output.png");
+
+	return 0;
+}
 	
-	im.Save("test.png");
-	
+
+
 	/*GrayscaleImage img;
 	img.Load("read.png");
 	
@@ -38,6 +39,4 @@ int main() {
 	SaveHist(img, "after.png");
 	
 	img.Save("test2.png");*/
-	
-	return 0;
-}
+
