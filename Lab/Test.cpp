@@ -21,6 +21,14 @@ void clear(ColorImage& image, int r, int g, int b) {
 		}
 	}
 }
+void fillRect(ColorImage& image, int left, int top, int width, int height, int r, int g, int b) {
+	for (int x = left; x < left + width; x++) {
+		for (int y = top; y < top + height; y++) {
+
+			setpixel(image, x, y, r, g, b);
+		}
+	}
+}
 int main() {
 	
 
@@ -31,6 +39,8 @@ int main() {
 	clear(image, 10, 15, 40);
 
 	setpixel(image, 400, 300, 255, 0, 0);
+
+	fillRect(image, 100, 350, 80, 250, 120, 120, 130);
 
 
 
