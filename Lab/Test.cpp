@@ -40,8 +40,14 @@ int main() {
 
 	setpixel(image, 400, 300, 255, 0, 0);
 
-	fillRect(image, 100, 350, 80, 250, 120, 120, 130);
-
+	fillRect(image, 0, 400, 120, 200, 90, 90, 100);
+	fillRect(image, 90, 300, 130, 300, 110, 110, 120);
+	fillRect(image, 200, 450, 100, 150, 75, 75, 85);
+	fillRect(image, 280, 200, 100, 400, 130, 130, 140);
+	fillRect(image, 400, 350, 120, 250, 100, 100, 110);
+	fillRect(image, 510, 250, 130, 350, 120, 120, 130);
+	fillRect(image, 620, 400, 100, 200, 80, 80, 90);
+	fillRect(image, 700, 300, 100, 300, 105, 105, 115);
 
 
 	image.Save("output.png");
